@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for You</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #dff5ff, #a8dfff, #eaf8ff);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #397ba5;
+}
+
+.page {
+    min-height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+    position: relative;
+}
+
+.page.active {
+    display: flex;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.card {
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(12px);
+    border: 1px solid white;
+    border-radius: 28px;
+    padding: 35px 23px;
+    width: 100%;
+    max-width: 430px;
+    box-shadow: 0 10px 40px rgba(80,160,210,0.15);
+    z-index: 2;
+}
+
+h1 {
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+p {
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+button {
+    border: none;
+    background: #72bce9;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(80,150,200,0.2);
+}
+
+button:hover {
+    transform: scale(1.06);
+    background: #519ed2;
+}
+
+.tulip {
+    position: fixed;
+    top: -50px;
+    z-index: 1;
+    pointer-events: none;
+    animation: fall linear infinite;
+    font-size: 24px;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+.letter {
+    text-align: left;
+    white-space: pre-line;
+    color: #477c9e;
+    line-height: 2;
+    font-size: 16px;
+}
+
+.signature {
+    text-align: right;
+    margin-top: 30px;
+    font-weight: bold;
+    color: #3986b7;
+    font-size: 18px;
+}
+
+.heart {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+    <div class="card">
+        <div class="heart">🩵🌷</div>
+        <h1>Hello ခလေးလေး</h1>
+        <p>
+            ဘာလုပ်နေလဲဗျာ။ 🥺<br>
+            ကိုယ့်မှာ Surprise လေးတစ်ခုရှိတယ်။<br>
+            ခလေးလေးအတွက် သီးသန့်လုပ်ထားတာနော်။
+            💗
+        </p>
+        <button onclick="nextPage(2)">Open Letter 💌</button>
+    </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+    <div class="card">
+        <div class="heart">💌</div>
+        <h1>ခလေးလေးရေ...</h1>
+        <p>
+            ဒီစာလေးကို ဖတ်တော့မှာလား။<br>
+            သေချာပြီလားဗျာ။ 🥹<br>
+            ကိုယ်ရေးထားတာလေးတွေကို<br>
+            အဆုံးထိဖတ်ပေးနော်။
+        </p>
+        <button onclick="nextPage(3)">သေချာပြီ 💙</button>
+    </div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+    <div class="card">
+        <div class="heart">🌷🩵</div>
+        <h1>For My ခလေးလေး</h1>
+
+        <div class="letter">ကိုယ့်ခလေးလေးရဲ့
+အရမ်းချစ်ဖို့ကောင်းတဲ့အချက်
+လေးတွေကို ကိုယ့်စာစီထားတာ
+ပါ။
+
+ကိုယ့်ခလေးလေးက ကိုယ့်ရဲ့
+ဘယ်သူနဲ့မှယှဉ်လို့မရတဲ့
+အနိုင်းမဲ့လေးပါဗျာ။
+
+ကိုယ့်ခလေးလေးရဲ့ မျက်ဝန်းလေးတွေကို
+ကြည့်ရတဲ့အချိန်ဆို ကိုယ့်ရင်တွေ
+အေးချမ်းရပြန်တယ်။
+
+ခလေးရဲ့မျက်ဝန်းလေးက
+နတ်သမီးလေးတစ်ပါးလိုပါပဲဗျာ။
+
+မျက်နှာလေးကိုမြင်ရရင်လည်း
+အရမ်းရင်တွေခုန်တယ်ဗျာ။
+နတ်သမီးလေးတစ်ပါး
+နတ်သက်ကြွေလာတယ်လို့
+ထင်ရလောက်ထိ ချစ်ဖို့ကောင်းတယ်ဗျာ။
+
+ဆံနွယ်လေးတွေဆိုလည်း
+ကိုယ်အရမ်းမြတ်နိုးရပါတယ်။
+ခလေးရေ လက်ဖြားခြေဖြားလေးတွေကစ
+အရမ်းကိုယ်သိပ်မြတ်နိုးရပါတယ်
+ခလေးရေ......</div>
+
+        <div class="signature">
+            ကိုယ့်ရဲ့ အမော်ပြေလေးအတွက် 💗<br><br>
+            With Love,<br>
+            From Koko 🩵
+        </div>
+
+        <div style="text-align:center; font-size:30px; margin-top:25px;">
+            🌷🩵🌷
+        </div>
+    </div>
+</section>
+
+<script>
+function nextPage(number) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById('page' + number).classList.add('active');
+}
+
+function createTulip() {
+    const tulip = document.createElement('div');
+    tulip.className = 'tulip';
+    tulip.innerHTML = Math.random() > 0.5 ? '🌷' : '🩵';
+
+    tulip.style.left = Math.random() * 100 + 'vw';
+    tulip.style.animationDuration = (5 + Math.random() * 6) + 's';
+    tulip.style.fontSize = (18 + Math.random() * 15) + 'px';
+
+    document.body.appendChild(tulip);
+
+    setTimeout(() => {
+        tulip.remove();
+    }, 11000);
+}
+
+setInterval(createTulip, 500);
+</script>
+
+</body>
+</html
